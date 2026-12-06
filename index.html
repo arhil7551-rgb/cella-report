@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REPORT CELLA VER AR.01</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+/* === TAMPILAN BARU ALA DATA SISWA - CODING LAMA DIPERTAHANKAN === */
+:root{--bg:#f0f2f5;--card:#ffffff;--card2:#f8f9fa;--blue:#1a73e8;--blue2:#1565d8;--border:#e0e0e0;--orange:#F97316;--text:#202124;--muted:#5f6368}
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding:20px}
+.header{background:var(--blue);border-radius:12px;padding:20px 25px;text-align:center;margin-bottom:12px;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.1);color:#fff}
+.header-top{position:relative;display:flex;justify-content:center}
+.header-top input#judulExcel{width:480px;max-width:70%;background:#fff;border:1px solid #ccc;color:#202124;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:700;text-align:center}
+.header .user-info{margin-top:10px;font-size:11px;font-family:'JetBrains Mono',monospace;background:#fff;color:var(--blue);display:inline-block;padding:6px 14px;border-radius:20px;font-weight:700}
+.header .logout{position:absolute;top:0px;right:0px;background:#fce8e6;border:1px solid #f5c6c0;color:#d93025;padding:8px 12px;border-radius:8px;font-size:11px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-weight:700}
+.header p#sub{display:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+/* FILTER - PUTIH SEPERTI FORM DATA SISWA */
+.filter{background:#fff;border:2px solid var(--orange);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.filter label{font-size:11px;font-weight:800;color:var(--text);display:block;margin-bottom:8px}
+.filter select{width:100%;background:#fff;border:1px solid #ccc;color:#202124;padding:12px;border-radius:8px;font-size:13px;font-weight:600}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;position:relative;display:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card.blue{border-left:4px solid var(--blue)} .card.orange{border-left:4px solid #f59e0b}
+.close{position:absolute;top:10px;right:10px;background:#fce8e6;border:1px solid #f5c6c0;color:#d93025;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;cursor:pointer;font-family:'JetBrains Mono',monospace}
+.badge{display:inline-flex;background:#e8f0fe;color:#1a73e8;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.badge.orange{background:#fef7e0;color:#e37400}
+.row{display:grid;grid-template-columns:1fr 70px 30px;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.row input{background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px;color:#202124;font-size:13px}
+.row button{border:none;background:#fce8e6;color:#d93025;border-radius:8px;padding:8px;cursor:pointer}
+.upload{display:block;background:#e8f0fe;border:1px dashed #1a73e8;border-radius:12px;padding:12px;text-align:center;cursor:pointer;margin:10px 0;color:#1a73e8}
+.upload b{font-size:11px;font-family:'JetBrains Mono',monospace} .upload input{display:none}
+.box{background:#f8f9fa;border:1px solid #eee;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.box p{margin:0;font-size:9px;color:#5f6368;font-family:'JetBrains Mono',monospace}
+.box h2{margin:4px 0 0;font-size:16px;font-family:'JetBrains Mono',monospace;color:#202124}
+.lower-layout{grid-column:1 / -1;display:grid;grid-template-columns:1fr 520px;gap:14px;align-items:start;margin-top:2px}
+@media(max-width:900px){.lower-layout{grid-template-columns:1fr}}
+.group-yellow{border:2px solid var(--orange);border-radius:12px;padding:10px;background:#fff}
+.group-yellow .compare{margin:0 0 10px}
+.group-yellow .tally{margin:0}
+.compare{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}
+.compare h3{margin:0 0 10px;font-size:13px;color:#202124}
+.c-head{display:grid;grid-template-columns:1fr 50px 50px 70px;gap:6px;padding:10px;background:#f8f9fa;border-radius:8px;font-size:9px;font-weight:800;color:#5f6368;font-family:'JetBrains Mono',monospace}
+.c-row{display:grid;grid-template-columns:1fr 50px 50px 70px;gap:6px;padding:10px;border-radius:8px;font-size:11px;font-weight:700;margin:5px 0;font-family:'JetBrains Mono',monospace}
+.c-row.ok{background:#e6f4ea;border:1px solid #a8dab5;color:#137333}
+.c-row.ng{background:#fce8e6;border:1px solid #f5c6c0;color:#d93025}
+.tally{background:#fff;border:2px solid var(--orange);border-radius:12px;padding:14px;margin:12px 0}
+.tally h3{margin:0 0 10px;font-size:11px;font-family:'JetBrains Mono',monospace;color:#e37400}
+.t-row{display:grid;grid-template-columns:1fr 60px 60px 70px;gap:8px;padding:10px;background:#f8f9fa;border-radius:8px;margin:4px 0;font-size:13px;font-weight:700}
+.bottom-menu{width:100%;text-align:left;border:2px solid var(--orange);border-radius:12px;padding:14px;background:#fff}
+.bottom-menu .btn-menu{width:100%;padding:14px;border:none;border-radius:8px;font-weight:800;margin-bottom:8px;cursor:pointer;font-size:13px;display:block;text-align:center}
+.bottom-menu .totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.bottom-menu .totals .box{margin-top:0}
+.bottom-menu .totals .box p{font-size:9px}
+.bottom-menu .totals .box h2{font-size:15px}
+.btn-share{background:#1a73e8;color:#fff} .btn-export{background:#BDD7EE;color:#000} .btn-htm{background:#fff;color:#000;border:2px solid #BDD7EE} .btn-refresh{background:#d93025;color:#fff}
+.btn-outline{background:#fff;border:1px dashed #ccc;color:#5f6368;padding:10px;border-radius:8px;width:100%;margin-top:6px;cursor:pointer;font-size:11px;font-family:'JetBrains Mono',monospace}
+#htmModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;overflow:auto;padding:10px}
+.htm-paper{max-width:1100px;margin:0 auto;background:#fff;color:#000;font-family:Arial, sans-serif;border:1px solid #000;padding:10px}
+.htm-title{text-align:center;font-weight:bold;text-decoration:underline;font-size:14px;margin-bottom:10px;font-family:Arial}
+.htm-box{border:1.5px solid #000;margin-bottom:8px}
+.htm-head{background:#BDD7EE;font-weight:bold;font-size:11px;padding:5px;border-bottom:1.5px solid #000;font-family:Arial}
+.htm-row{display:flex;justify-content:space-between;padding:3px 6px;font-size:11px;border-bottom:1px solid #ddd;font-family:Arial}
+.htm-row.grand{background:#F8CBAD;font-weight:bold;border-top:1.5px solid #000;border-bottom:none}
+.htm-footer{background:#0a1931;color:#fff;text-align:center;font-weight:bold;padding:10px;margin-top:8px;font-size:13px;font-family:Arial}
+#loginOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(240,242,245,.97);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.login-box h2{font-family:'JetBrains Mono',monospace;font-size:14px;margin:0 0 6px;color:#202124}
+.login-box p{font-size:11px;color:#5f6368;font-family:'JetBrains Mono',monospace;margin:0 0 16px}
+.login-box input{width:100%;background:#fff;border:1px solid #ccc;color:#202124;padding:14px;border-radius:8px;font-size:13px;text-align:center;font-weight:700;margin-bottom:12px}
+.login-box button{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}
+.login-box .hint{margin-top:10px;font-size:10px;color:#9aa0a6;font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+<div id="loginOverlay">
+  <div class="login-box">
+    <h2>LOGIN USER</h2>
+    <p>Masukan nama user untuk Melanjutkan</p>
+    <input id="loginName" placeholder="Nama User Contoh: ARIE" onkeypress="if(event.key==='Enter') doLogin()">
+    <button onclick="doLogin()">MASUK APLIKASI</button>
+    <div class="hint">Nama akan muncul di semua Report WA, HTML, Excel</div>
+  </div>
+</div>
+<div class="header"><div class="header-top"><input id="judulExcel" value="REPORT CELLA"><button class="logout" onclick="doLogout()">LOGOUT</button></div><div class="user-info" id="userInfo">USER: -</div><p id="sub">SCAN 0 HU | PICKUP 0 HU - KOSONG</p></div>
+<div class="split">
+<div>
+<div class="filter scan"><label>LEFT - SCAN</label><select id="filterScan" onchange="showScan()"><option value="">SELECT SCAN...</option><option value="DARAT">DARAT</option><option value="DARAT_TAMBAHAN">DARAT TAMBAHAN</option><option value="LAUT">LAUT</option><option value="LAUT_TAMBAHAN">LAUT TAMBAHAN</option><option value="PUMA_DARAT">PUMA DARAT</option><option value="PUMA_DARAT_TAMBAHAN">PUMA DARAT TAMBAHAN</option><option value="PUMA_LAUT">PUMA LAUT</option><option value="PUMA_LAUT_TAMBAHAN">PUMA LAUT TAMBAHAN</option><option value="RIT_2">RIT 2</option><option value="RIT_2_TAMBAHAN">RIT 2 TAMBAHAN</option><option value="ALL">SHOW ALL SCAN</option></select><div class="btns"><button class="btn-outline" onclick="showScan('ALL')">SHOW ALL</button><button class="btn-outline" onclick="closeAllScan()">CLOSE</button></div></div>
+<div id="scanContainer"></div>
+</div>
+<div>
+<div class="filter pick"><label>PICKUP</label><select id="filterPickup" onchange="showPickup()"><option value="">SELECT PICKUP...</option><option value="PICKUP_DARAT">PICKUP DARAT</option><option value="PICKUP_DARAT_TAMBAHAN">PICKUP DARAT TAMBAHAN</option><option value="PICKUP_LAUT">PICKUP LAUT</option><option value="PICKUP_LAUT_TAMBAHAN">PICKUP LAUT TAMBAHAN</option><option value="PICKUP_PUMA_DARAT">PICKUP PUMA DARAT</option><option value="PICKUP_PUMA_DARAT_TAMBAHAN">PICKUP PUMA DARAT TAMBAHAN</option><option value="PICKUP_PUMA_LAUT">PICKUP PUMA LAUT</option><option value="PICKUP_PUMA_LAUT_TAMBAHAN">PICKUP PUMA LAUT TAMBAHAN</option><option value="PICKUP_RIT_2">PICKUP RIT 2</option><option value="PICKUP_RIT_2_TAMBAHAN">PICKUP RIT 2 TAMBAHAN</option><option value="ALL">SHOW ALL PICKUP</option></select><div class="btns"><button class="btn-outline" onclick="showPickup('ALL')">SHOW ALL PICKUP</button><button class="btn-outline" onclick="closeAllPickup()">CLOSE</button></div></div>
+<div id="pickupContainer"></div>
+</div>
+<div class="lower-layout">
+<div class="group-yellow">
+<div class="compare"><h3>SCAN HU vs PICKUP</h3><div class="c-head"><span>CATEGORY</span><span>SCAN</span><span>PICKUP</span><span>DELTA</span></div><div id="compareList"></div></div>
+<div class="tally"><h3>TALLY SHEET</h3><div class="c-head" style="grid-template-columns:1fr 60px 60px 70px;"><span>NAME</span><span>DARAT</span><span>LAUT</span><span>TALLY</span></div><div id="tallyList"></div><div class="box"><p>GRAND TOTAL TALLY (DARAT+LAUT)</p><h2 id="tallyTotal">0 HU</h2></div></div>
+</div>
+<div class="bottom-menu">
+<div class="totals"><div class="box"><p>TOTAL SCAN</p><h2 id="fScan">0 HU</h2></div><div class="box"><p>TOTAL PICKUP</p><h2 id="fPickup">0 HU</h2></div></div>
+<button class="btn-menu btn-refresh" onclick="doRefresh()">REFRESH - HAPUS SEMUA DATA</button>
+<button class="btn-menu btn-htm" onclick="showHTMReport()">REPORT HTM</button>
+<button class="btn-menu btn-share" onclick="shareWA()">Share WA (Pilih Kontak)</button>
+<button class="btn-menu btn-export" onclick="exportExcel()">Export Excel</button>
+</div>
+</div>
+</div>
+<div style="display:none"><button id="grandTotal">GRAND TOTAL = 0 HU</button><button id="bal">BELUM BALANCE</button><input id="waNumber"></div>
+<div id="htmModal"><div style="text-align:right;margin-bottom:8px"><button onclick="saveHTM()" style="padding:8px 14px;background:#16a34a;color:#fff;border:none;border-radius:6px">SAVE</button> <button onclick="document.getElementById('htmModal').style.display='none'" style="padding:8px 14px;background:#000;color:#fff;border:none;border-radius:6px">TUTUP</button> <button onclick="window.print()" style="padding:8px 14px;background:#1565d8;color:#fff;border:none;border-radius:6px">PRINT</button></div><div id="htmContent"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>
+let currentUser = "";
+function doLogin(){
+  const name=document.getElementById('loginName').value.trim().toUpperCase();
+  if(!name){ alert('Isi nama user dulu BP'); return; }
+  currentUser=name;
+  document.getElementById('loginOverlay').style.display='none';
+  document.getElementById('userInfo').textContent='USER: '+name+' | LOGIN: '+new Date().toLocaleString('id-ID');
+  recalc();
+}
+function doLogout(){ if(confirm('Logout user '+currentUser+' ?')){ location.reload(); } }
+function doRefresh(){
+  if(!confirm('Apakah anda yakin ingin merfresh?\n\nSemua data SCAN & PICKUP yang sudah diupload / diinput akan dihapus dan kembali ke 0.')){ return; }
+  [...scanCats,...pickupCats].forEach(o=>{ const el=document.getElementById('list_'+o.id); if(el) el.innerHTML=''; });
+  const wn=document.getElementById('waNumber'); if(wn) wn.value=''; recalc(); alert('Data sudah dibersihkan. Siap input baru.');
+}
+function checkLogin(){ currentUser=""; document.getElementById('loginOverlay').style.display='flex'; document.getElementById('loginName').value=""; document.getElementById('userInfo').textContent='USER: -'; }
+function getUserTag(){ if(!currentUser) return "USER: -"; const now=new Date(); const tgl=now.toLocaleDateString('id-ID')+' '+now.toLocaleTimeString('id-ID'); return currentUser+" | "+tgl; }
+let scanCats=[{id:"DARAT",label:"DARAT"},{id:"DARAT_TAMBAHAN",label:"DARAT TAMBAHAN"},{id:"LAUT",label:"LAUT"},{id:"LAUT_TAMBAHAN",label:"LAUT TAMBAHAN"},{id:"PUMA_DARAT",label:"PUMA DARAT"},{id:"PUMA_DARAT_TAMBAHAN",label:"PUMA DARAT TAMBAHAN"},{id:"PUMA_LAUT",label:"PUMA LAUT"},{id:"PUMA_LAUT_TAMBAHAN",label:"PUMA LAUT TAMBAHAN"},{id:"RIT_2",label:"RIT 2"},{id:"RIT_2_TAMBAHAN",label:"RIT 2 TAMBAHAN"}];
+let pickupCats=[{id:"PICKUP_DARAT",label:"PICKUP DARAT"},{id:"PICKUP_DARAT_TAMBAHAN",label:"PICKUP DARAT TAMBAHAN"},{id:"PICKUP_LAUT",label:"PICKUP LAUT"},{id:"PICKUP_LAUT_TAMBAHAN",label:"PICKUP LAUT TAMBAHAN"},{id:"PICKUP_PUMA_DARAT",label:"PICKUP PUMA DARAT"},{id:"PICKUP_PUMA_DARAT_TAMBAHAN",label:"PICKUP PUMA DARAT TAMBAHAN"},{id:"PICKUP_PUMA_LAUT",label:"PICKUP PUMA LAUT"},{id:"PICKUP_PUMA_LAUT_TAMBAHAN",label:"PICKUP PUMA LAUT TAMBAHAN"},{id:"PICKUP_RIT_2",label:"PICKUP RIT 2"},{id:"PICKUP_RIT_2_TAMBAHAN",label:"PICKUP RIT 2 TAMBAHAN"}];
+let pairs=[{scan:"DARAT",pickup:"PICKUP_DARAT",label:"DARAT"},{scan:"DARAT_TAMBAHAN",pickup:"PICKUP_DARAT_TAMBAHAN",label:"DARAT TAMBAHAN"},{scan:"LAUT",pickup:"PICKUP_LAUT",label:"LAUT"},{scan:"LAUT_TAMBAHAN",pickup:"PICKUP_LAUT_TAMBAHAN",label:"LAUT TAMBAHAN"},{scan:"PUMA_DARAT",pickup:"PICKUP_PUMA_DARAT",label:"PUMA DARAT"},{scan:"PUMA_DARAT_TAMBAHAN",pickup:"PICKUP_PUMA_DARAT_TAMBAHAN",label:"PUMA DARAT TAMBAHAN"},{scan:"PUMA_LAUT",pickup:"PICKUP_PUMA_LAUT",label:"PUMA LAUT"},{scan:"PUMA_LAUT_TAMBAHAN",pickup:"PICKUP_PUMA_LAUT_TAMBAHAN",label:"PUMA LAUT TAMBAHAN"},{scan:"RIT_2",pickup:"PICKUP_RIT_2",label:"RIT 2"},{scan:"RIT_2_TAMBAHAN",pickup:"PICKUP_RIT_2_TAMBAHAN",label:"RIT 2 TAMBAHAN"}];
+function addRow(listId,name='',qty=''){ const w=document.getElementById(listId); if(!w) return; const d=document.createElement('div'); d.className='row'; d.innerHTML=`<input value="${name}"><input type="number" value="${qty}" oninput="recalc()"><button onclick="this.parentElement.remove();recalc()">X</button>`; w.appendChild(d); d.querySelectorAll('input').forEach(i=>i.addEventListener('input',recalc)); recalc(); }
+function getData(id){ const a=[]; const el=document.getElementById(id); if(!el) return a; el.querySelectorAll('.row').forEach(r=>{ const n=r.querySelectorAll('input')[0].value.trim().toUpperCase(); const q=parseInt(r.querySelectorAll('input')[1].value||0); if(n&&q>0) a.push([n,q]); }); return a; }
+function getTallyAggregate(){ const map={}; pickupCats.forEach(o=>{ getData('list_'+o.id).forEach(([name,qty])=>{ const key=name.trim().toUpperCase(); if(!map[key]) map[key]={darat:0,laut:0,total:0}; if(o.id.includes('DARAT')) map[key].darat+=qty; else if(o.id.includes('LAUT')) map[key].laut+=qty; else if(o.id.includes('RIT_2')) map[key].darat+=qty; else map[key].total+=qty; map[key].total=map[key].darat+map[key].laut; if(map[key].total===0) map[key].total=qty; }); }); return Object.entries(map).sort((a,b)=>b[1].total-a[1].total); }
+function build(){ const sC=document.getElementById('scanContainer'), pC=document.getElementById('pickupContainer'); sC.innerHTML=''; pC.innerHTML=''; scanCats.forEach(o=>{ const div=document.createElement('div'); div.className='card blue'; div.id='card_'+o.id; div.innerHTML=`<button class="close" onclick="closeCard('${o.id}')">X CLOSE</button><span class="badge"> ${o.label}</span> <span class="badge" style="opacity:.6" id="t_${o.id}">0 HU</span><label class="upload"><input type="file" accept=".xlsx,.xls" onchange="uploadExcel(this,'${o.id}')"><b>UPLOAD ${o.label}</b></label><div id="list_${o.id}"></div><div class="box"><p>${o.label}</p><h2 id="f_${o.id}">0 HU</h2></div>`; sC.appendChild(div); }); pickupCats.forEach(o=>{ const div=document.createElement('div'); div.className='card orange'; div.id='card_'+o.id; div.innerHTML=`<button class="close" onclick="closeCard('${o.id}')">X CLOSE</button><span class="badge orange"> ${o.label}</span> <span class="badge orange" style="opacity:.6" id="t_${o.id}">0 HU</span><div id="list_${o.id}" style="margin-top:10px"></div><button class="btn-outline" style="color:#137333;border-color:#137333" onclick="addRow('list_${o.id}','','')">+ ADD DRIVER ${o.label}</button><div class="box"><p>${o.label}</p><h2 id="f_${o.id}">0 HU</h2></div>`; pC.appendChild(div); }); }
+function showScan(v){ const s=v||document.getElementById('filterScan').value; if(!s) return; if(s==='ALL') scanCats.forEach(o=>document.getElementById('card_'+o.id).style.display='block'); else document.getElementById('card_'+s).style.display='block'; document.getElementById('filterScan').value=""; recalc(); }
+function showPickup(v){ const s=v||document.getElementById('filterPickup').value; if(!s) return; if(s==='ALL') pickupCats.forEach(o=>document.getElementById('card_'+o.id).style.display='block'); else document.getElementById('card_'+s).style.display='block'; document.getElementById('filterPickup').value=""; recalc(); }
+function closeCard(id){ document.getElementById('card_'+id).style.display='none'; recalc(); }
+function closeAllScan(){ scanCats.forEach(o=>document.getElementById('card_'+o.id).style.display='none'); recalc(); }
+function closeAllPickup(){ pickupCats.forEach(o=>document.getElementById('card_'+o.id).style.display='none'); recalc(); }
+function uploadExcel(input,id){ const f=input.files[0]; if(!f) return; const r=new FileReader(); r.onload=function(e){ const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'}); const ws=wb.Sheets[wb.SheetNames[0]]; const j=XLSX.utils.sheet_to_json(ws); const g={}; j.forEach(x=>{ const d=(x['District_Name']||x['Shipto']||'UNKNOWN').toString().trim().toUpperCase(); g[d]=(g[d]||0)+1; }); document.getElementById('list_'+id).innerHTML=''; Object.entries(g).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>addRow('list_'+id,k,v)); }; r.readAsArrayBuffer(f); }
+function recalc(){ let totS=0,totP=0,totals={}; [...scanCats,...pickupCats].forEach(o=>{ const sum=getData('list_'+o.id).reduce((a,b)=>a+b[1],0); totals[o.id]=sum; if(scanCats.find(x=>x.id===o.id)) totS+=sum; else totP+=sum; const t=document.getElementById('t_'+o.id),f=document.getElementById('f_'+o.id); if(t) t.textContent=sum+' HU'; if(f) f.textContent=sum+' HU'; }); const list=document.getElementById('compareList'); list.innerHTML=''; pairs.forEach(p=>{ const s=totals[p.scan]||0, pk=totals[p.pickup]||0, diff=s-pk; if(s===0&&pk===0) return; const div=document.createElement('div'); div.className=diff===0?'c-row ok':'c-row ng'; div.innerHTML=`<span>${p.label}</span><span>${s}</span><span>${pk}</span><span>${diff===0?'BALANCE':diff}</span>`; list.appendChild(div); }); const tally=getTallyAggregate(); const tallyDiv=document.getElementById('tallyList'); tallyDiv.innerHTML=''; let tallyTotal=0; tally.forEach(([name,data])=>{ tallyTotal+=data.total; const d=document.createElement('div'); d.className='t-row'; d.innerHTML=`<span>${name}</span><span>${data.darat}</span><span>${data.laut}</span><span style="color:#e37400">${data.total}</span>`; tallyDiv.appendChild(d); }); document.getElementById('tallyTotal').textContent=tallyTotal+' HU'; document.getElementById('fScan').textContent=totS+' HU'; document.getElementById('fPickup').textContent=totP+' HU'; const gt=document.getElementById('grandTotal'); if(gt) gt.textContent=`GRAND TOTAL = ${totS} HU`; document.getElementById('sub').textContent=`SCAN ${totS} HU | PICKUP ${totP} HU | ${currentUser? 'USER: '+currentUser : ''}`; const bal=document.getElementById('bal'); if(bal){ if(totS===0&&totP===0){bal.textContent='BELUM BALANCE SCAN 0 vs PICKUP 0';bal.className='btn-menu btn-balance-ng';} else if(totS===totP){bal.textContent=`BALANCE SCAN ${totS} vs PICKUP ${totP}`;bal.className='btn-menu btn-balance-ok';} else{bal.textContent=`BELUM BALANCE SCAN ${totS} vs PICKUP ${totP} SELISIH ${totS-totP}`;bal.className='btn-menu btn-balance-ng';} } }
+function getWAText(){
+  let grandScan=0; scanCats.forEach(c=>{ grandScan+=getData('list_'+c.id).reduce((a,b)=>a+b[1],0); });
+  const pickupAgg=getTallyAggregate(); const grandPickup=pickupAgg.reduce((a,b)=>a+b[1].total,0);
+  let totDarat=0, totLaut=0; scanCats.forEach(c=>{ const s=getData('list_'+c.id).reduce((a,b)=>a+b[1],0); if(c.label.includes('DARAT')) totDarat+=s; else if(c.label.includes('LAUT')) totLaut+=s; else if(c.id.includes('RIT_2')) totDarat+=s; else totDarat+=s; });
+  let txt=""; txt+=`*REPORT BY: ${getUserTag()}*\n`; txt+=`*DARAT ${totDarat} HU + LAUT ${totLaut} HU = ${grandScan} HU | PICKUP ${grandPickup}*\n\n`;
+  scanCats.forEach(cat=>{ const data=getData('list_'+cat.id); const tot=data.reduce((a,b)=>a+b[1],0); if(tot===0) return; txt+=`*${cat.label} - TOTAL ${tot}*\n`; data.sort((a,b)=>b[1]-a[1]).forEach(([n,q])=>{ txt+=`${n}: ${q}\n`; }); txt+=`\n`; });
+  pickupCats.forEach(cat=>{ const data=getData('list_'+cat.id); const tot=data.reduce((a,b)=>a+b[1],0); if(tot===0) return; txt+=`*${cat.label} - TOTAL ${tot}*\n`; data.sort((a,b)=>b[1]-a[1]).forEach(([n,q])=>{ txt+=`${n}: ${q}\n`; }); txt+=`\n`; });
+  txt+=`*TALLY SHEET*\n`; if(pickupAgg.length===0){ txt+=`- TIDAK ADA DATA -\n`; } else { pickupAgg.forEach(([name,data])=>{ txt+=`${name} = ${data.total}\n`; }); } txt+=`\n`; const balEl=document.getElementById('bal'); const bal=balEl?balEl.textContent:''; if(grandScan===grandPickup && grandScan>0) txt+=`✅ BALANCE — SCAN ${grandScan} = PICKUP ${grandPickup}\n`; else txt+=`${bal}\n`; txt+=`\n_User: ${getUserTag()}_`; return txt;
+}
+function shareWA(){ window.open('https://wa.me/?text='+encodeURIComponent(getWAText()),'_blank'); }
+function shareWADirect(){ const noEl=document.getElementById('waNumber'); const no=noEl?noEl.value.replace(/[^0-9]/g,''):''; if(!no){ alert('Isi dulu No HP tujuan contoh 628123456789'); return; } window.open(`https://wa.me/${no}?text=`+encodeURIComponent(getWAText()),'_blank'); }
+function exportExcel(){
+  const judul=document.getElementById('judulExcel').value; const BLUE="BDD7EE", PEACH="F8CBAD"; const border={top:{style:"thin"},bottom:{style:"thin"},left:{style:"thin"},right:{style:"thin"}};
+  const scanDaratList=[...getData('list_DARAT'),...getData('list_DARAT_TAMBAHAN'),...getData('list_RIT_2'),...getData('list_RIT_2_TAMBAHAN'),...getData('list_PUMA_DARAT'),...getData('list_PUMA_DARAT_TAMBAHAN')];
+  const scanLautList=[...getData('list_LAUT'),...getData('list_LAUT_TAMBAHAN'),...getData('list_PUMA_LAUT'),...getData('list_PUMA_LAUT_TAMBAHAN')];
+  const pickupDaratList=[...getData('list_PICKUP_DARAT'),...getData('list_PICKUP_DARAT_TAMBAHAN'),...getData('list_PICKUP_RIT_2'),...getData('list_PICKUP_RIT_2_TAMBAHAN'),...getData('list_PICKUP_PUMA_DARAT'),...getData('list_PICKUP_PUMA_DARAT_TAMBAHAN')];
+  const pickupLautList=[...getData('list_PICKUP_LAUT'),...getData('list_PICKUP_LAUT_TAMBAHAN'),...getData('list_PICKUP_PUMA_LAUT'),...getData('list_PICKUP_PUMA_LAUT_TAMBAHAN')];
+  const tallyAgg=getTallyAggregate(); const totalDaratScan=scanDaratList.reduce((a,b)=>a+b[1],0); const totalLautScan=scanLautList.reduce((a,b)=>a+b[1],0); const totalDaratPickup=pickupDaratList.reduce((a,b)=>a+b[1],0); const totalLautPickup=pickupLautList.reduce((a,b)=>a+b[1],0); const grandScan=totalDaratScan+totalLautScan; const grandPickup=totalDaratPickup+totalLautPickup;
+  const leftList=[]; leftList.push(["DARAT",""]); leftList.push(...scanDaratList); leftList.push(["TOTAL DARAT", totalDaratScan]); leftList.push(["LAUT",""]); leftList.push(...scanLautList); leftList.push(["TOTAL LAUT", totalLautScan]); leftList.push(["GRAND TOTAL SCAN HU", grandScan]);
+  const rightList=[]; rightList.push(["DARAT",""]); rightList.push(...pickupDaratList); rightList.push(["TOTAL DARAT", totalDaratPickup]); rightList.push(["LAUT",""]); rightList.push(...pickupLautList); rightList.push(["TOTAL LAUT", totalLautPickup]); rightList.push(["GRAND TOTAL UNIT DATA PICKUP", grandPickup]); rightList.push(["",""]); rightList.push(["III. TALLY SHEET",""]); tallyAgg.forEach(([name,data])=>{ rightList.push([name, data.total]); }); rightList.push(["GRAND TOTAL TALLY SHEET", grandPickup]);
+  let rows=[]; rows.push([judul]); rows.push(["USER: "+getUserTag()]); rows.push(["TANGGAL: "+new Date().toLocaleString('id-ID')]); rows.push([]); rows.push(["I. DATA SCAN HU","","","II. UNIT DATA PICKUP",""]); const maxRows=Math.max(leftList.length, rightList.length); for(let i=0;i<maxRows;i++){ const l=leftList[i]||["",""]; const r=rightList[i]||["",""]; rows.push([l[0],l[1],"",r[0],r[1]]); } rows.push([]); rows.push(["DIBUAT OLEH: "+getUserTag()]);
+  const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=[{wch:28},{wch:10},{wch:2},{wch:32},{wch:12}]; ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:4}}];
+  function styleCell(r,c,fill,bold,align){ const addr=XLSX.utils.encode_cell({r,c}); if(!ws[addr]) ws[addr]={v:"",t:"s"}; ws[addr].s={fill:fill?{fgColor:{rgb:"FF"+fill}}:undefined,font:{bold:!!bold,name:"Calibri",sz:11},border,alignment:{horizontal:align,vertical:"center"}}; }
+  rows.forEach((row,idx)=>{ const c0=(row[0]||"").toString(); const c3=(row[3]||"").toString(); const isHeader = c0.includes("I. DATA SCAN HU") || c3.includes("II. UNIT DATA PICKUP") || c3.includes("III. TALLY SHEET"); if(idx===0){ styleCell(idx,0,null,true,"center"); } else if(idx===1||idx===2){ styleCell(idx,0,"FCE4D6",true,"left"); } else if(isHeader){ styleCell(idx,0,BLUE,true,"center"); styleCell(idx,1,BLUE,true,"center"); styleCell(idx,3,BLUE,true,"center"); styleCell(idx,4,BLUE,true,"center"); } else { const isPeach = c0.includes("GRAND TOTAL SCAN HU") || c3.includes("GRAND TOTAL UNIT PICKUP") || c3.includes("GRAND TOTAL TALLY SHEET"); const fill = isPeach ? PEACH : null; const isBold = c0.includes("TOTAL") || c3.includes("TOTAL") || c0.includes("GRAND") || c3.includes("GRAND") || c0.includes("DIBUAT OLEH"); styleCell(idx,0,fill,isBold,"left"); styleCell(idx,1,fill,isBold,"left"); styleCell(idx,3,fill,isBold,"left"); styleCell(idx,4,fill,isBold,"left"); } });
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"CELLA"); XLSX.writeFile(wb, judul.replace(/ /g,"_")+"_"+currentUser+".xlsx");
+}
+function saveHTM(){ const content=document.getElementById('htmContent').innerHTML; if(!content.trim()){ alert('Belum ada report untuk disimpan'); return; } const judul=document.getElementById('judulExcel').value || "REPORT"; const styleText=document.querySelector('style').innerHTML; const full=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${judul}</title><style>${styleText}</style></head><body style="background:#fff;padding:10px;">${content}</body></html>`; const blob=new Blob([full],{type:'text/html'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=judul.replace(/ /g,"_")+"_"+currentUser+".html"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href); }
+function showHTMReport(){
+  const judul=document.getElementById('judulExcel').value || "REPORT DARAT + LAUT"; const pickupAll=getTallyAggregate(); const totalPickup=pickupAll.reduce((a,b)=>a+b[1].total,0); let grandTotal=0; scanCats.forEach(c=>{ grandTotal+=getData('list_'+c.id).reduce((a,b)=>a+b[1],0); }); let hasAny = false; scanCats.forEach(c=>{ if(getData('list_'+c.id).length>0) hasAny=true; }); if(pickupAll.length>0) hasAny=true;
+  if(!hasAny){ document.getElementById('htmContent').innerHTML = `<div class="htm-paper"><div class="htm-title">${judul.toUpperCase()} - BELUM ADA DATA</div><div style="text-align:center;padding:20px;font-family:Arial">Tidak ada data.<br>Silahkan input dulu.</div></div>`; document.getElementById('htmModal').style.display='block'; return; }
+  const balance = grandTotal===totalPickup ? "BALANCE OK" : "BELUM BALANCE SELISIH "+(grandTotal-totalPickup);
+  function buildRows(list){ if(list.length===0) return `<div class="htm-row"><span style="opacity:.5;font-style:italic">- TIDAK ADA DATA -</span><span></span></div>`; return list.sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<div class="htm-row"><span>${n}</span><span>${q}</span></div>`).join(""); }
+  function buildTallyRows(list){ if(list.length===0) return `<div class="htm-row"><span style="opacity:.5;font-style:italic">- TIDAK ADA DATA -</span><span></span></div>`; return list.map(([n,d])=>`<div class="htm-row"><span>${n}</span><span>${d.total}</span></div>`).join(""); }
+  function buildPickupRows(list){ if(list.length===0) return `<div class="htm-row"><span style="opacity:.5;font-style:italic">- TIDAK ADA DATA -</span><span></span></div>`; return list.sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<div class="htm-row"><span>${n}</span><span>${q}</span></div>`).join(""); }
+  let leftHTML = ""; let rightHTML = ""; scanCats.forEach(cat=>{ const data=getData('list_'+cat.id); if(data.length===0) return; const tot=data.reduce((a,b)=>a+b[1],0); leftHTML += `<div class="htm-box"><div class="htm-head">${cat.label}</div>${buildRows(data)}<div class="htm-row grand"><span>TOTAL ${cat.label}</span><span>${tot}</span></div></div>`; });
+  if(leftHTML==="") leftHTML = `<div class="htm-box"><div class="htm-head">SCAN HU</div><div class="htm-row"><span style="opacity:.5">- TIDAK ADA DATA SCAN -</span><span></span></div></div>`; leftHTML += `<div class="htm-box"><div class="htm-row grand"><span>GRAND TOTAL SCAN HU</span><span>${grandTotal}</span></div></div>`;
+  pickupCats.forEach(cat=>{ const data=getData('list_'+cat.id); if(data.length===0) return; const tot=data.reduce((a,b)=>a+b[1],0); rightHTML += `<div class="htm-box"><div class="htm-head">${cat.label}</div>${buildPickupRows(data)}<div class="htm-row grand"><span>TOTAL ${cat.label}</span><span>${tot}</span></div></div>`; });
+  if(rightHTML==="") rightHTML = `<div class="htm-box"><div class="htm-head">UNIT PICKUP</div><div class="htm-row"><span style="opacity:.5">- TIDAK ADA DATA PICKUP -</span><span></span></div></div>`;
+  let tallyHTML = ""; if(pickupAll.length>0){ tallyHTML = `<div class="htm-box" style="margin-top:10px;"><div class="htm-head">TALLY SHEET</div>${buildTallyRows(pickupAll)}<div class="htm-row grand"><span>GRAND TOTAL TALLY SHEET</span><span>${totalPickup}</span></div></div>`; }
+  let grandPickupHTML = `<div class="htm-box"><div class="htm-row grand"><span>GRAND TOTAL UNIT PICKUP</span><span>${totalPickup}</span></div></div>`; let footerText = `${balance} | USER: ${getUserTag()}`; let footerStyle = (grandTotal===totalPickup && grandTotal>0) ? "background:#C6EFCE;color:#000;border:1px solid #000;" : "background:#FCE4D6;color:#000;border:1px solid #000;";
+  const html=`<div class="htm-paper"><div class="htm-title">${judul.toUpperCase()}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><div style="background:#BDD7EE;color:#000;text-align:center;font-weight:bold;padding:6px;font-size:12px;font-family:Arial;margin-bottom:6px;border:1px solid #000;">SCAN HU</div>${leftHTML}</div><div><div style="background:#BDD7EE;color:#000;text-align:center;font-weight:bold;padding:6px;font-size:12px;font-family:Arial;margin-bottom:6px;border:1px solid #000;">UNIT PICKUP</div>${rightHTML}${grandPickupHTML}${tallyHTML}</div></div><div class="htm-footer" style="${footerStyle}">${footerText}</div></div>`;
+  document.getElementById('htmContent').innerHTML=html; document.getElementById('htmModal').style.display='block';
+}
+window.onload=()=>{ checkLogin(); build(); recalc(); };
+</script>
+</body>
+</html>
